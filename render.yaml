@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: svu-notes-portal
+    runtime: python
+    plan: starter
+    buildCommand: python -m py_compile app.py
+    startCommand: python app.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: DATA_DIR
+        value: /opt/render/project/src/data
+      - key: SVU_ADMIN_PASSWORD
+        sync: false
+    disk:
+      name: svu-notes-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
